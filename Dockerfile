@@ -1,52 +1,26 @@
-# Use PHP 8.3 with Apache
-FROM php:8.3-apache
+# Use official PHP with Apache image
+FROM php:8.2-apache
+
+# Enable required PHP extensions (adjust if needed)
+RUN docker-php-ext-install pdo pdo_mysql mbstring
+
+# Enable Apache rewrite module
+RUN a2enmod rewrite
+
+# Copy app code to /var/www/html
+COPY . /var/www/html/
 
 # Set working directory
 WORKDIR /var/www/html
 
-# Install system dependencies required for PHP extensions
-RUN apt-get update && apt-get install -y \
-        libonig-dev \
-        libzip-dev \
-        unzip \
-        libpng-dev \
-        libjpeg-dev \
-        libfreetype6-dev \
-        libicu-dev \
-        default-mysql-client \
-        libxml2-dev \
-    && docker-php-ext-configure mbstring \
-    && docker-php-ext-configure intl \
-    && docker-php-ext-install mbstring pdo pdo_mysql intl zip opcache \
-    && apt-get clean && rm -rf /var/lib/apt/lists/*
+# Configure Apache to use webroot as document root
+RUN sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/webroot|' /etc/apache2/sites-available/000-default.conf
 
-# Enable Apache mod_rewrite
-RUN a2enmod rewrite
-
-# Copy project files
-COPY . .
-
-# Copy composer from official image
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
-
-# Install PHP dependencies (production only)
-RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
-
-# Create tmp and logs directories if they don't exist
-RUN mkdir -p tmp logs
-
-# Set permissions for tmp and logs
-RUN chown -R www-data:www-data tmp logs
-
-# Optional: Run post-deploy migrations if the script exists
-RUN if [ -f bin/post-deploy.sh ]; then \
-        chmod +x bin/post-deploy.sh && bin/post-deploy.sh; \
-    else \
-        echo "No post-deploy.sh found. Skipping migrations."; \
-    fi
+# Set permissions for logs/tmp if needed
+RUN chown -R www-data:www-data /var/www/html/tmp /var/www/html/logs
 
 # Expose port 80
 EXPOSE 80
 
-# Start Apache
+# Start Apache in foreground
 CMD ["apache2-foreground"]
