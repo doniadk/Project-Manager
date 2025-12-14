@@ -81,6 +81,12 @@ class TachesTable extends Table
             ->integer('gestionprojet_id')
             ->notEmptyString('gestionprojet_id');
 
+        $validator
+            ->scalar('progres')
+            ->maxLength('progres', 255)
+            ->requirePresence('progres', 'create')
+            ->notEmptyString('progres');
+
         return $validator;
     }
 

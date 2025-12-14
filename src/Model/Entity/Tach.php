@@ -13,6 +13,7 @@ use Cake\ORM\Entity;
  * @property string $date_debut
  * @property string $date_fin
  * @property int $gestionprojet_id
+ * @property string $progres
  *
  * @property \App\Model\Entity\GestionProjet $gestionprojet
  */

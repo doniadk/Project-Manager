@@ -36,9 +36,9 @@
                     <td>
                         <?php
                             if ($tach->progres === 'terminee') {
-                                echo '<span style="color:green;font-weight:bold;">✅ Terminé</span>';
+                                echo '<span style="color:green;font-weight:bold;"> Terminé</span>';
                             } else {
-                                echo '<span style="color:red;font-weight:bold;">⏳ En cours</span>';
+                                echo '<span style="color:red;font-weight:bold;"> En cours</span>';
                             }
                         ?>
                     </td>

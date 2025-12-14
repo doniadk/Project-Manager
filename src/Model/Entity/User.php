@@ -13,6 +13,7 @@ use Authentication\PasswordHasher\DefaultPasswordHasher;
  * @property string $name
  * @property string $email
  * @property string $password
+ * @property string $role
  */
 class User extends Entity
 {

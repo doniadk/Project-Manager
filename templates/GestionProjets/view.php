@@ -53,9 +53,9 @@
                                         ) ?>
                                         -
                                         <?php if ($tach->progres === 'terminee'): ?>
-                                            <span style="color: green; font-weight: bold;">✅ Terminé</span>
+                                            <span style="color: green; font-weight: bold;"> Terminé</span>
                                         <?php else: ?>
-                                            <span style="color: red; font-weight: bold;">⏳ En cours</span>
+                                            <span style="color: red; font-weight: bold;"> En cours</span>
                                         <?php endif; ?>
                                     </li>
                                 <?php endforeach; ?>

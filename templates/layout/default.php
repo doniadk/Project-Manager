@@ -22,24 +22,40 @@
                 </h3>
                 <hr>
 
-                <?php $userRole = $this->Identity->isLoggedIn() ? $this->Identity->get('role') : null;?>
+                <?php 
+                $userRole = $this->Identity->isLoggedIn() ? strtolower(trim($this->Identity->get('role'))) : null;
 
-                <ul class="sidebar-menu">
-                    <?php if ($userRole === 'admin'): ?>
-                        <li><?= $this->Html->link('<i class="fa-solid fa-house"></i> Dashboard', ['controller' => 'MainPage', 'action' => 'index'], ['escape' => false]) ?></li>
-                        <li><?= $this->Html->link('<i class="fa-solid fa-user"></i> Users', ['controller' => 'Users', 'action' => 'index'], ['escape' => false]) ?></li>
-                        <li><?= $this->Html->link('<i class="fa-solid fa-people-group"></i> Personnels', ['controller' => 'Personnels', 'action' => 'index'], ['escape' => false]) ?></li>
-                        <li><?= $this->Html->link('<i class="fa-solid fa-folder-open"></i> Projets', ['controller' => 'Projets', 'action' => 'index'], ['escape' => false]) ?></li>
-                        <li><?= $this->Html->link('<i class="fa-solid fa-wrench"></i> Fonctions', ['controller' => 'Fonctions', 'action' => 'index'], ['escape' => false]) ?></li>
-                        <li><?= $this->Html->link('<i class="fa-solid fa-list-check"></i> GestionProjets', ['controller' => 'GestionProjets', 'action' => 'index'], ['escape' => false]) ?></li>
-                        <li><?= $this->Html->link('<i class="fa-solid fa-check"></i> Taches', ['controller' => 'Taches', 'action' => 'index'], ['escape' => false]) ?></li>
+                // Define menu items by role
+                $menuItems = [
+                    'admin' => [
+                        ['icon' => 'fa-house', 'label' => 'Dashboard', 'controller' => 'MainPage', 'action' => 'index'],
+                        ['icon' => 'fa-user', 'label' => 'Users', 'controller' => 'Users', 'action' => 'index'],
+                        ['icon' => 'fa-people-group', 'label' => 'Personnels', 'controller' => 'Personnels', 'action' => 'index'],
+                        ['icon' => 'fa-folder-open', 'label' => 'Projets', 'controller' => 'Projets', 'action' => 'index'],
+                        ['icon' => 'fa-wrench', 'label' => 'Fonctions', 'controller' => 'Fonctions', 'action' => 'index'],
+                        ['icon' => 'fa-list-check', 'label' => 'GestionProjets', 'controller' => 'GestionProjets', 'action' => 'index'],
+                        ['icon' => 'fa-check', 'label' => 'Taches', 'controller' => 'Taches', 'action' => 'index'],
+                    ],
+                    'user' => [
+                        ['icon' => 'fa-house', 'label' => 'Dashboard', 'controller' => 'MainPage', 'action' => 'index'],
+                        ['icon' => 'fa-people-group', 'label' => 'Personnels', 'controller' => 'Personnels', 'action' => 'index'],
+                        ['icon' => 'fa-folder-open', 'label' => 'Projets', 'controller' => 'Projets', 'action' => 'index'],
+                    ]
+                ];
 
-                    <?php elseif ($userRole === 'user'): ?>
-                        <li><?= $this->Html->link('<i class="fa-solid fa-house"></i> Dashboard', ['controller' => 'MainPage', 'action' => 'index'], ['escape' => false]) ?></li>
-                        <li><?= $this->Html->link('<i class="fa-solid fa-people-group"></i> Personnels', ['controller' => 'Personnels', 'action' => 'index'], ['escape' => false]) ?></li>
-                        <li><?= $this->Html->link('<i class="fa-solid fa-folder-open"></i> Projets', ['controller' => 'Projets', 'action' => 'index'], ['escape' => false]) ?></li>
-                    <?php endif; ?>
-                </ul>
+                if ($userRole && isset($menuItems[$userRole])): ?>
+                    <ul class="sidebar-menu">
+                        <?php foreach ($menuItems[$userRole] as $item): ?>
+                            <li>
+                                <?= $this->Html->link(
+                                    "<i class='fa-solid {$item['icon']}'></i> {$item['label']}",
+                                    ['controller' => $item['controller'], 'action' => $item['action']],
+                                    ['escape' => false]
+                                ) ?>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
             </div>
 
             <?php if ($this->Identity->isLoggedIn()): ?>

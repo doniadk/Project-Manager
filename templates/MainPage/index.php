@@ -165,10 +165,10 @@
                                 foreach ($project->taches as $t) {
                                     if ($t->progres === 'terminee') {
                                         $statusClass = 'status-terminee';
-                                        $statusText = '✅ Terminé';
+                                        $statusText = ' - Terminé';
                                     } else {
                                         $statusClass = 'status-en-cours';
-                                        $statusText = '⏳ En cours';
+                                        $statusText = ' - En cours';
                                     }
 
                                     echo '<div class="multi-line-item">'
